@@ -3,154 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#10152d">
-<title>Fruit Blast Puzzle — Ultra Smooth</title>
+<meta name="theme-color" content="#15265a">
+<title>Fruit Quest Match 3</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#10152d;color:#fff;overflow-x:hidden;touch-action:pan-y}
-body{min-height:100svh;background:radial-gradient(circle at 50% 0%,#354a85 0,#1b2850 35%,#10152d 78%);display:flex;justify-content:center;padding:12px 9px 22px}
-.app{width:min(100%,520px);display:flex;flex-direction:column;gap:11px}
-header{text-align:center;padding:4px 0}
-h1{font-size:clamp(25px,7vw,36px);line-height:1;margin:5px 0;color:#ffe66d;text-shadow:0 3px 0 #9b4b20,0 0 18px #ffbd38;letter-spacing:1px}
-.sub{font-size:12px;color:#d8e4ff;letter-spacing:2px;font-weight:800}
-.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.stat{background:linear-gradient(145deg,#273c72,#18264c);border:1px solid #7798dc66;border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 5px 14px #0004}
-.stat small{display:block;font-size:10px;color:#b9cfff;font-weight:800;letter-spacing:1px}
-.stat strong{font-size:22px;color:#fff4a8}
-.panel{background:linear-gradient(145deg,#18264c,#111b39);padding:9px;border-radius:19px;border:2px solid #7da2ed66;box-shadow:0 12px 30px #0006,inset 0 1px 0 #ffffff22}
+:root{--gold:#ffd65a;--green:#38e27b;--deep:#172554;--panel:#263d7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:#101a3c}
+body{min-height:100svh;background:radial-gradient(circle at 50% 0,#5274b8 0,#1c2e65 43%,#101a3c 100%);display:flex;justify-content:center}
+button,select{font:inherit}
+.app{width:min(100%,520px);min-height:100svh;padding:12px 12px 22px;display:flex;flex-direction:column;gap:11px}
+.hidden{display:none!important}
+.brand{text-align:center;font-weight:1000;letter-spacing:1px;color:#ffe56d;font-size:clamp(25px,7vw,36px);text-shadow:0 3px 0 #87441e,0 0 15px #ffb72d}
+.sub{text-align:center;font-size:11px;font-weight:900;letter-spacing:2px;color:#dce7ff}
+.card{background:linear-gradient(145deg,#2a4382,#172957);border:1px solid #9bb8ff55;border-radius:18px;padding:12px;box-shadow:0 8px 24px #0005,inset 0 1px #ffffff20}
+.primary{border:0;border-radius:18px;padding:14px 20px;font-weight:1000;font-size:18px;color:#15310f;background:linear-gradient(#b9ff6b,#37d52e);box-shadow:0 6px 0 #188323,0 8px 20px #0005;cursor:pointer}
+.secondary{border:1px solid #ffffff35;border-radius:13px;padding:10px 13px;color:white;background:linear-gradient(#4663a5,#263e79);font-weight:850;cursor:pointer}
+button:active{transform:translateY(2px)}
+.home{position:relative;overflow:hidden;min-height:calc(100svh - 45px);border-radius:24px;border:2px solid #fbe28a;box-shadow:0 12px 35px #0008;background:#284d8e}
+.home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-shade{position:absolute;inset:0;background:linear-gradient(180deg,#101c4a22 10%,#101b4c10 45%,#101a42dd 100%)}
+.home-content{position:relative;z-index:1;min-height:calc(100svh - 50px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px 30px;text-align:center}
+.logo{font-size:clamp(29px,9vw,44px);font-weight:1000;line-height:1.02;color:#ffeb55;text-shadow:0 4px 0 #7939a6,2px 7px 0 #35165d,0 0 18px #fff}
+.logo span{display:block;color:#fff;text-shadow:0 4px 0 #42216e;font-size:.68em}
+.home-bottom{width:100%;display:flex;flex-direction:column;gap:13px;align-items:center}
+.home-actions{display:flex;gap:10px;width:100%;justify-content:center}
+.home-actions button{flex:1;max-width:180px}
+.lang-select{border:1px solid #ffffff77;border-radius:12px;padding:9px 12px;background:#172957eF;color:#fff;font-weight:800}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.stat{background:linear-gradient(145deg,#7040b4,#3d2a83);border:2px solid #e4b9ff;border-radius:13px;text-align:center;padding:7px 3px;box-shadow:0 4px 9px #0004}
+.stat small{display:block;font-size:9px;font-weight:900;letter-spacing:.7px;color:#f2ddff}
+.stat strong{display:block;font-size:clamp(17px,5vw,23px);color:#fff}
+.progress-card{padding:9px 12px}
+.progress-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:900}
+.progress-track{height:13px;background:#13294b;border:1px solid #9bd6ff88;border-radius:20px;overflow:hidden;margin-top:7px}
+.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#1fbf56,#7dff62);box-shadow:0 0 12px #49ff80;transition:width .35s ease}
+.board-card{padding:8px;background:linear-gradient(145deg,#294c8c,#162957)}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;touch-action:none}
+.tile{aspect-ratio:1;min-width:0;border-radius:9px;background:linear-gradient(145deg,#ffffff25,#ffffff08);border:1px solid #ffffff1e;display:grid;place-items:center;font-size:clamp(23px,7vw,37px);line-height:1;box-shadow:inset 0 2px 3px #ffffff18,0 2px 4px #0004;position:relative}
+.tile.selected{outline:3px solid #fff36d;outline-offset:-2px;filter:brightness(1.2)}
+.tile.special{background:radial-gradient(circle,#ffec78,#ff8d28);border:2px solid #fff2a0}
+.fruit{filter:drop-shadow(0 2px 2px #0005);display:block}
+.tile.matched{animation:pop .3s ease forwards}
+@keyframes pop{0%{transform:scale(1);opacity:1;filter:brightness(1)}35%{transform:scale(1.3) rotate(10deg);opacity:1;filter:brightness(2.4)}100%{transform:scale(.05) rotate(35deg);opacity:0}}
+.tile.spawn{animation:spawn .38s cubic-bezier(.18,.82,.28,1.12) both}
+@keyframes spawn{0%{transform:translateY(-130%) scale(.8);opacity:0}75%{transform:translateY(5px) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+#effects{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.burst{position:absolute;font-size:24px;animation:burst .65s ease-out forwards;filter:drop-shadow(0 0 8px #ffe35b)}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(130deg);opacity:0}}
 .board-wrap{position:relative}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;touch-action:none;user-select:none}
-.tile{position:relative;aspect-ratio:1;min-width:0;border-radius:12px;background:linear-gradient(145deg,#ffffff30,#ffffff0c);border:1px solid #ffffff25;display:grid;place-items:center;font-size:clamp(23px,7.1vw,38px);line-height:1;box-shadow:inset 0 2px 4px #ffffff26,0 3px 5px #0004;transition:transform .14s ease,filter .14s ease,background .14s ease;cursor:pointer;overflow:visible}
-.tile:nth-child(4n){background:linear-gradient(145deg,#ffffff38,#ffffff0d)}
-.tile.big .fruit{transform:scale(1.18)}
-.fruit{display:block;filter:drop-shadow(0 3px 2px #0006);transition:transform .16s ease}
-.tile.special{background:radial-gradient(circle,#ffdb5c,#f07835 70%);border:2px solid #fff1a6;box-shadow:0 0 13px #ffb52d}
-.tile.special .fruit{filter:drop-shadow(0 2px 3px #713000)}
-.tile.matched{animation:pop .28s ease forwards}
-@keyframes pop{0%{transform:scale(1);opacity:1}65%{transform:scale(1.35) rotate(12deg);opacity:.9}100%{transform:scale(.05) rotate(35deg);opacity:0}}
-.tile.fall{animation:fall .22s ease}
-@keyframes fall{from{transform:translateY(-22px);opacity:.5}to{transform:translateY(0);opacity:1}}
-#effects{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:16px}
-.burst{position:absolute;font-size:25px;animation:burst .65s ease-out forwards;filter:drop-shadow(0 0 8px #ffd84a)}
-@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(130deg);opacity:0}}
-.controls{display:flex;gap:8px}
-button{border:0;border-radius:13px;padding:11px 12px;font-weight:900;font-size:14px;color:#182044;background:linear-gradient(180deg,#fff08b,#ffb938);box-shadow:0 4px 0 #a75b19;cursor:pointer;flex:1}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #a75b19}
-#message{text-align:center;min-height:20px;color:#ffe991;font-weight:800;font-size:13px}
-.help{text-align:center;color:#c8d7ff;font-size:11px;line-height:1.5}
-.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;background:#ffdf63;color:#322044;border-radius:18px;padding:12px 22px;font-weight:1000;font-size:25px;box-shadow:0 0 35px #ffb72c;z-index:10;transition:.2s}
-.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media(min-width:430px){#board{gap:5px}.tile{border-radius:14px}}
+.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.toolbar button{font-size:12px;padding:10px 5px}
+.message{text-align:center;min-height:20px;font-weight:900;color:#ffe78a;font-size:13px}
+.overlay{position:fixed;inset:0;background:#07102bd9;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.dialog{width:min(100%,390px);text-align:center;background:linear-gradient(145deg,#3d5595,#1a2c60);border:2px solid #ffe18a;border-radius:22px;padding:22px;box-shadow:0 15px 45px #0009}
+.dialog h2{margin:0 0 10px;color:#ffe879;font-size:27px}
+.dialog p{color:#e5edff}
+.dialog-actions{display:flex;gap:9px;margin-top:15px}
+.dialog-actions button{flex:1}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;font-weight:800}
+.setting-row select{max-width:160px}
+@media(max-height:730px){.home-content{padding-top:14px;padding-bottom:17px}.logo{font-size:30px}.home{min-height:calc(100svh - 35px)}.home-content{min-height:calc(100svh - 40px)}}
 </style>
 </head>
 <body>
 <main class="app">
-<header><div class="sub">SUPER MATCH • SUPER BLAST</div><h1>🍓 FRUIT BLAST 🍉</h1><div class="sub">ULTRA SMOOTH EDITION</div></header>
-<section class="hud">
- <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
- <div class="stat"><small>MOVES</small><strong id="moves">30</strong></div>
- <div class="stat"><small>BEST</small><strong id="best">0</strong></div>
+<section id="home" class="home">
+<img class="home-bg" src="home-girl-river.png" alt="Cartoon girl beside a river">
+<div class="home-shade"></div>
+<div class="home-content">
+<div><div class="sub">WELCOME TO</div><div class="logo">FRUIT QUEST<span>MATCH 3</span></div></div>
+<div class="home-bottom">
+<div class="sub" id="homeTag">MATCH • BLAST • WIN REWARDS</div>
+<button class="primary" id="playBtn">▶ PLAY GAME</button>
+<div class="home-actions"><button class="secondary" id="homeSettings">⚙ SETTINGS</button><button class="secondary" id="howBtn">★ HOW TO PLAY</button></div>
+<label class="sub" for="homeLang">LANGUAGE</label>
+<select class="lang-select" id="homeLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="brx">बड़ो (Bodo)</option></select>
+</div></div>
 </section>
-<section class="panel board-wrap"><div id="board" aria-label="Fruit puzzle game"></div><div id="effects"></div></section>
-<div id="message">पास-पास के दो फ्रूट स्लाइड करें!</div>
-<div class="controls"><button id="shuffle">🔀 SHUFFLE</button><button id="restart">↻ RESTART</button></div>
-<div class="help">3 फ्रूट मिलाएँ = BLAST 💥 &nbsp; • &nbsp; 4 मिलाएँ = ROCKET 🚀 (टैप करें = पूरा रो ब्लास्ट)<br>5 मिलाएँ = RAINBOW BLAST 🌈</div>
+
+<section id="game" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><div class="brand" style="font-size:25px">🍓 FRUIT QUEST 🍉</div><div class="sub" id="levelLabel">LEVEL 1</div></div>
+<button class="secondary" id="pauseBtn">Ⅱ PAUSE</button>
+</div>
+<div class="hud">
+<div class="stat"><small id="scoreLbl">SCORE</small><strong id="score">0</strong></div>
+<div class="stat"><small id="movesLbl">MOVES</small><strong id="moves">25</strong></div>
+<div class="stat"><small id="rewardLbl">REWARDS</small><strong id="stars">☆☆☆</strong></div>
+<div class="stat"><small id="timeLbl">TIME</small><strong id="timer">90</strong></div>
+</div>
+<div class="card progress-card">
+<div class="progress-head"><span id="goalText">LEVEL GOAL</span><span id="progressText">0 / 1000</span></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="card board-card board-wrap"><div id="board"></div><div id="effects"></div></div>
+<div class="message" id="message">Match 3 or more fruits!</div>
+<div class="toolbar"><button class="secondary" id="homeBtn">⌂ HOME</button><button class="secondary" id="shuffleBtn">🔀 SHUFFLE</button><button class="secondary" id="restartBtn">↻ RESTART</button></div>
+</section>
 </main>
-<div class="toast" id="toast">BOOM! 💥</div>
+
+<div id="modal" class="overlay hidden"><div class="dialog" id="dialog"></div></div>
 <script>
 (()=>{
-const W=8,H=9, fruits=['🍓','🍊','🍇','🍉','🍍','🍒','🥝'];
-const boardEl=document.getElementById('board'), effects=document.getElementById('effects');
-let grid=[],score=0,moves=30,selected=null,busy=false,best=Number(localStorage.getItem('fruitBlastBest')||0),pointer=null;
+const W=8,H=8,fruits=['🍓','🍊','🍇','🍉','🍍','🍒','🥝'];
 const $=id=>document.getElementById(id);
-$('best').textContent=best;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const words={
+en:{play:'▶ PLAY GAME',settings:'⚙ SETTINGS',how:'★ HOW TO PLAY',language:'LANGUAGE',welcome:'WELCOME TO',tag:'MATCH • BLAST • WIN REWARDS',score:'SCORE',moves:'MOVES',rewards:'REWARDS',time:'TIME',goal:'LEVEL GOAL',pause:'Ⅱ PAUSE',home:'⌂ HOME',shuffle:'🔀 SHUFFLE',restart:'↻ RESTART',match:'Match 3 or more fruits!',settingsTitle:'SETTINGS',sound:'Sound',music:'Music',languageLabel:'Language',save:'SAVE',close:'CLOSE',howTitle:'HOW TO PLAY',howText:'Swap two nearby fruits. Match 3 or more to blast them. Match 4 to create a rocket and 5 to create a rainbow fruit. Reach the green progress goal before moves or time run out.',paused:'GAME PAUSED',resume:'▶ RESUME',levelDone:'LEVEL COMPLETE!',gameOver:'GAME OVER',next:'NEXT LEVEL',retry:'TRY AGAIN',homeTitle:'HOME',target:'LEVEL GOAL',failText:'Goal not reached. Try once more!',winText:'Great job! Your rewards are ready.',best:'BEST',noMoves:'No more moves!',nice:'GREAT MATCH!',soundOn:'ON',soundOff:'OFF'},
+hi:{play:'▶ खेलें',settings:'⚙ सेटिंग्स',how:'★ कैसे खेलें',language:'भाषा',welcome:'आपका स्वागत है',tag:'मिलाएँ • ब्लास्ट करें • इनाम पाएँ',score:'स्कोर',moves:'चालें',rewards:'इनाम',time:'समय',goal:'लेवल लक्ष्य',pause:'Ⅱ रोकें',home:'⌂ होम',shuffle:'🔀 बदलें',restart:'↻ फिर शुरू',match:'3 या अधिक फल मिलाएँ!',settingsTitle:'सेटिंग्स',sound:'ध्वनि',music:'संगीत',languageLabel:'भाषा',save:'सेव करें',close:'बंद करें',howTitle:'कैसे खेलें',howText:'दो पास के फल बदलें। 3 या अधिक फल मिलाने पर वे ब्लास्ट होंगे। 4 फल से रॉकेट और 5 से रेनबो फल बनेगा। चाल या समय खत्म होने से पहले हरा लक्ष्य पूरा करें।',paused:'गेम रुका है',resume:'▶ जारी रखें',levelDone:'लेवल पूरा!',gameOver:'गेम ओवर',next:'अगला लेवल',retry:'फिर कोशिश करें',homeTitle:'होम',target:'लेवल लक्ष्य',failText:'लक्ष्य पूरा नहीं हुआ। फिर कोशिश करें!',winText:'बहुत अच्छा! आपका इनाम तैयार है।',best:'बेस्ट',noMoves:'चालें खत्म!',nice:'शानदार मैच!',soundOn:'चालू',soundOff:'बंद'},
+brx:{play:'▶ गेलेन',settings:'⚙ सेटिं',how:'★ माबोरै',language:'राव',welcome:'बरायनायाव बराय',tag:'मिलाय • ब्लास्ट • इनाम मोन',score:'स्कोर',moves:'गेलेन चाल',rewards:'इनाम',time:'सम',goal:'लेभेल गोल',pause:'Ⅱ दोनथ',home:'⌂ नखर',shuffle:'🔀 सोलाय',restart:'↻ फिन जागाय',match:'3 एबा बेसी फल मिलाय!',settingsTitle:'सेटिं',sound:'साउन्ड',music:'मिउजिक',languageLabel:'राव',save:'सेभ',close:'बन्द',howTitle:'माबोरै गेलेन',howText:'गोजामनि फलखौ सोलाय। 3 एबा बेसी फल मिलायब्ला ब्लास्ट जायो। 4 फलनि थाखाय रकेट आरो 5 फलनि थाखाय रेनबो फल जायो। सम एबा चाल सिमानि सिगां हरिया गोलखौ आबुं खालाम।',paused:'गेम दोनथ',resume:'▶ दावगालां',levelDone:'लेभेल आबुं!',gameOver:'गेम ओभर',next:'उननि लेभेल',retry:'फिन नाजाय',homeTitle:'नखर',target:'लेभेल गोल',failText:'गोल आबुं जायाखै। फिन नाजाय!',winText:'मोजां! नोंथांनि इनाम थियारि।',best:'बेस्ट',noMoves:'चाल गैया!',nice:'मोजां मिलनाय!',soundOn:'अन',soundOff:'अफ'}
+};
+let lang='en',grid=[],score=0,moves=25,level=1,target=1000,timeLeft=90,timerId=null,busy=false,selected=null,best=Number(localStorage.getItem('fqBest')||0),sound=true,music=false;
+const t=k=>words[lang][k]||words.en[k]||k;
+function setLang(v){lang=v;document.documentElement.lang=v==='hi'?'hi':v==='brx'?'brx':'en';$('homeLang').value=v;applyLabels()}
+function applyLabels(){
+$('playBtn').textContent=t('play');$('homeSettings').textContent=t('settings');$('howBtn').textContent=t('how');$('homeTag').textContent=t('tag');$('homeLang').previousElementSibling.textContent=t('language');
+$('scoreLbl').textContent=t('score');$('movesLbl').textContent=t('moves');$('rewardLbl').textContent=t('rewards');$('timeLbl').textContent=t('time');$('goalText').textContent=t('goal');$('pauseBtn').textContent=t('pause');$('homeBtn').textContent=t('home');$('shuffleBtn').textContent=t('shuffle');$('restartBtn').textContent=t('restart');$('message').textContent=t('match');$('levelLabel').textContent='LEVEL '+level;
+}
+$('homeLang').onchange=e=>setLang(e.target.value);
+function showModal(title,body,buttons){$('dialog').innerHTML='<h2>'+title+'</h2>'+body+'<div class="dialog-actions">'+buttons.map(b=>`<button class="${b.primary?'primary':'secondary'}" id="${b.id}">${b.label}</button>`).join('')+'</div>';$('modal').classList.remove('hidden');buttons.forEach(b=>$(b.id).onclick=()=>{if(b.action)b.action()})}
+function hideModal(){$('modal').classList.add('hidden')}
+function settings(){
+showModal(t('settingsTitle'),`<div class="setting-row"><span>${t('languageLabel')}</span><select class="lang-select" id="modalLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="brx">बड़ो (Bodo)</option></select></div><div class="setting-row"><span>${t('sound')}</span><button class="secondary" id="soundToggle">${sound?t('soundOn'):t('soundOff')}</button></div><div class="setting-row"><span>${t('music')}</span><button class="secondary" id="musicToggle">${music?t('soundOn'):t('soundOff')}</button></div>`,[{id:'saveSettings',label:t('save'),primary:true,action:()=>{setLang($('modalLang').value);hideModal()}},{id:'closeSettings',label:t('close'),action:hideModal}]);
+$('modalLang').value=lang;$('soundToggle').onclick=()=>{sound=!sound;$('soundToggle').textContent=sound?t('soundOn'):t('soundOff')};$('musicToggle').onclick=()=>{music=!music;$('musicToggle').textContent=music?t('soundOn'):t('soundOff')};
+}
+$('homeSettings').onclick=settings;
+$('howBtn').onclick=()=>showModal(t('howTitle'),'<p>'+t('howText')+'</p>',[{id:'howClose',label:t('close'),primary:true,action:hideModal}]);
 function rand(){return Math.floor(Math.random()*fruits.length)}
-function fresh(){let a;do{a=Array.from({length:H},()=>Array.from({length:W},()=>({type:rand(),special:''})));}while(findMatches(a).length);return a}
-function findMatches(a=grid){
- let found=new Map();
- for(let r=0;r<H;r++){let c=0;while(c<W){let t=a[r][c]?.type;if(t==null){c++;continue}let e=c+1;while(e<W&&a[r][e]?.type===t&&a[r][e]?.special!=='rainbow')e++;if(e-c>=3)for(let x=c;x<e;x++)found.set(r+','+x,{r,c:x,len:e-c,dir:'h'});c=e}}
- for(let c=0;c<W;c++){let r=0;while(r<H){let t=a[r][c]?.type;if(t==null){r++;continue}let e=r+1;while(e<H&&a[e][c]?.type===t&&a[e][c]?.special!=='rainbow')e++;if(e-r>=3)for(let y=r;y<e;y++)found.set(y+','+c,{r:y,c,len:e-r,dir:'v'});r=e}}
- return [...found.values()];
-}
-function render(){
- boardEl.innerHTML='';
- for(let r=0;r<H;r++)for(let c=0;c<W;c++){
-  const cell=grid[r][c],d=document.createElement('div');d.className='tile'+(cell?.special?' special':'')+((r*W+c)%7===0?' big':'')+(selected&&selected.r===r&&selected.c===c?' selected':'');
-  d.dataset.r=r;d.dataset.c=c;
-  let f=document.createElement('span');f.className='fruit';f.textContent=cell?(cell.special==='rocket'?'🚀':cell.special==='rainbow'?'🌈':fruits[cell.type]):'';d.append(f);boardEl.append(d);
- }
- $('score').textContent=score;$('moves').textContent=moves;
-}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),650)}
-function burstAt(r,c,emoji='💥'){
- const el=boardEl.children[r*W+c];if(!el)return;
- const b=el.getBoundingClientRect(),p=effects.getBoundingClientRect();
- for(let i=0;i<9;i++){let s=document.createElement('span');s.className='burst';s.textContent=emoji;s.style.left=(b.left-p.left+b.width/2)+'px';s.style.top=(b.top-p.top+b.height/2)+'px';let angle=Math.PI*2*i/9,dist=35+Math.random()*35;s.style.setProperty('--dx',Math.cos(angle)*dist+'px');s.style.setProperty('--dy',Math.sin(angle)*dist+'px');effects.append(s);setTimeout(()=>s.remove(),700)}
-}
-async function swap(a,b,spend=true){
- if(busy||!a||!b||Math.abs(a.r-b.r)+Math.abs(a.c-b.c)!==1)return;
- busy=true;let x=grid[a.r][a.c],y=grid[b.r][b.c];grid[a.r][a.c]=y;grid[b.r][b.c]=x;render();
- let matches=findMatches();
- if(!matches.length&&x.special!=='rainbow'&&y.special!=='rainbow'){
-  await sleep(130);grid[a.r][a.c]=x;grid[b.r][b.c]=y;render();$('message').textContent='तीन या ज्यादा फ्रूट मिलाने की कोशिश करें!';busy=false;return;
- }
- if(spend)moves--;await resolve(a,b);busy=false;render();checkEnd();
-}
-async function activateRocket(p){
- if(busy||!p)return;
- const cell=grid[p.r][p.c];if(!cell||cell.special!=='rocket')return;
- busy=true;moves=Math.max(0,moves-1);selected=null;
- const clear=new Set();
- // Rocket blast clears its complete row and column.
- for(let c=0;c<W;c++)clear.add(p.r+','+c);
- for(let r=0;r<H;r++)clear.add(r+','+p.c);
- // Chain-react with any other rockets caught in the blast.
- let changed=true;
- while(changed){changed=false;for(const key of [...clear]){const [r,c]=key.split(',').map(Number);if(grid[r][c]?.special==='rocket'){
-  for(let k=0;k<W;k++){const q=r+','+k;if(!clear.has(q)){clear.add(q);changed=true}}
-  for(let k=0;k<H;k++){const q=k+','+c;if(!clear.has(q)){clear.add(q);changed=true}}
- }}}
- for(const key of clear){const [r,c]=key.split(',').map(Number);burstAt(r,c,'💥')}
- score+=clear.size*10;toast('🚀 BOOM! +'+(clear.size*10));$('message').textContent='🚀 ROCKET BLAST! +'+(clear.size*10)+' POINTS';
- render();await sleep(360);
- for(const key of clear){const [r,c]=key.split(',').map(Number);grid[r][c]=null}
- for(let c=0;c<W;c++){let write=H-1;for(let r=H-1;r>=0;r--)if(grid[r][c]){if(write!==r){grid[write][c]=grid[r][c];grid[r][c]=null}write--}for(let r=write;r>=0;r--)grid[r][c]={type:rand(),special:''}}
- render();await sleep(180);
- await resolve(p,p);
- if(score>best){best=score;localStorage.setItem('fruitBlastBest',best);$('best').textContent=best}
- busy=false;render();checkEnd();
-}
-async function resolve(a,b){
- let rounds=0;
- while(rounds++<12){
-  let matches=findMatches();if(!matches.length)break;
-  let clear=new Set(matches.map(m=>m.r+','+m.c));
-  // Rainbow clears the other fruit type selected for the swap.
-  for(let p of [a,b]){let cell=grid[p.r][p.c];if(cell?.special==='rainbow'){let target=grid[p.r][p.c]===grid[a.r][a.c]?grid[b.r][b.c]?.type:grid[a.r][a.c]?.type;for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(grid[r][c]?.type===target)clear.add(r+','+c)}}
-  // Special rocket clears its full row and column.
-  for(let key of [...clear]){let [r,c]=key.split(',').map(Number);if(grid[r][c]?.special==='rocket'){for(let k=0;k<W;k++)clear.add(r+','+k);for(let k=0;k<H;k++)clear.add(k+','+c)}}
-  // Make a special at the center of a 4/5 run.
-  let made=null;
-  for(let m of matches){if(m.len>=5){made={r:m.r,c:m.c,special:'rainbow',type:grid[m.r][m.c].type};break}else if(m.len===4&&!made){made={r:m.r,c:m.c,special:'rocket',type:grid[m.r][m.c].type}}}
-  if(made)clear.delete(made.r+','+made.c);
-  for(let key of clear){let [r,c]=key.split(',').map(Number);burstAt(r,c,Math.random()>.5?'✨':'💥');}
-  score+=clear.size*10+(made?.special==='rainbow'?100:made?50:0);$('message').textContent=made?.special==='rainbow'?'🌈 RAINBOW BLAST!':made?'🚀 ROCKET POWER!':'💥 NICE BLAST!';
-  render();await sleep(220);
-  for(let key of clear){let [r,c]=key.split(',').map(Number);grid[r][c]=null}
-  if(made)grid[made.r][made.c]={type:made.type,special:made.special};
-  for(let c=0;c<W;c++){let write=H-1;for(let r=H-1;r>=0;r--)if(grid[r][c]){if(write!==r){grid[write][c]=grid[r][c];grid[r][c]=null}write--}for(let r=write;r>=0;r--)grid[r][c]={type:rand(),special:''}}
-  render();await sleep(170);
- }
- if(score>best){best=score;localStorage.setItem('fruitBlastBest',best);$('best').textContent=best}
-}
-function checkEnd(){if(moves<=0){$('message').textContent='गेम खत्म! फिर से खेलें 🎉';toast('GAME OVER!');}}
-function pos(e){let t=e.target.closest('.tile');return t?{r:+t.dataset.r,c:+t.dataset.c}:null}
-boardEl.addEventListener('pointerdown',e=>{let p=pos(e);if(!p||busy)return;pointer={...p,x:e.clientX,y:e.clientY};});
-boardEl.addEventListener('pointerup',e=>{if(!pointer)return;let start=pointer;pointer=null;let dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.max(Math.abs(dx),Math.abs(dy))>12){let b={r:start.r+(Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0),c:start.c+(Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0)};if(b.r>=0&&b.r<H&&b.c>=0&&b.c<W)swap(start,b)}else{const tapped=pos(e)||start;if(grid[start.r][start.c]?.special==='rocket')activateRocket(start);else if(selected&&Math.abs(selected.r-tapped.r)+Math.abs(selected.c-tapped.c)===1)swap(selected,tapped);else{selected=tapped;}}});
-boardEl.addEventListener('pointercancel',()=>pointer=null);
-$('shuffle').onclick=()=>{if(busy)return;grid=fresh();selected=null;$('message').textContent='नया फ्रूट पैटर्न तैयार!';render()};
-$('restart').onclick=()=>{score=0;moves=30;selected=null;grid=fresh();$('message').textContent='चलो फिर से खेलें!';render()};
-grid=fresh();render();
+function findMatches(a=grid){let s=new Set();for(let r=0;r<H;r++)for(let c=0;c<W;){let v=a[r][c]?.type,e=c+1;while(v!==undefined&&e<W&&a[r][e]?.type===v&&a[r][e]?.special!=='rainbow')e++;if(v!==undefined&&e-c>=3)for(let x=c;x<e;x++)s.add(r+','+x);c=e}for(let c=0;c<W;c++)for(let r=0;r<H;){let v=a[r][c]?.type,e=r+1;while(v!==undefined&&e<H&&a[e][c]?.type===v&&a[e][c]?.special!=='rainbow')e++;if(v!==undefined&&e-r>=3)for(let y=r;y<e;y++)s.add(y+','+c);r=e}return s}
+function fresh(){let a;do{a=Array.from({length:H},()=>Array.from({length:W},()=>({type:rand(),special:''})));}while(findMatches(a).size);return a}
+function capture(){let m=new Map();[...$('board').children].forEach((el,i)=>{let cell=grid[Math.floor(i/W)][i%W];if(cell)m.set(cell,el.getBoundingClientRect())});return m}
+function render(old=null,clearing=new Set()){let b=$('board');b.innerHTML='';for(let r=0;r<H;r++)for(let c=0;c<W;c++){let cell=grid[r][c],d=document.createElement('div'),key=r+','+c;d.className='tile'+(cell?.special?' special':'')+(clearing.has(key)?' matched':'')+(selected?.r===r&&selected?.c===c?' selected':'');d.dataset.r=r;d.dataset.c=c;let f=document.createElement('span');f.className='fruit';f.textContent=cell?(cell.special==='rocket'?'🚀':cell.special==='rainbow'?'🌈':fruits[cell.type]):'';d.append(f);b.append(d);if(cell&&old){let from=old.get(cell);if(from){let to=d.getBoundingClientRect(),dx=from.left-to.left,dy=from.top-to.top;if(Math.abs(dx)+Math.abs(dy)>1)d.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:390,easing:'cubic-bezier(.2,.78,.25,1)',fill:'both'})}else d.classList.add('spawn')}}$('score').textContent=score;$('moves').textContent=moves;$('timer').textContent=timeLeft;let pct=Math.min(100,score/target*100);$('progressFill').style.width=pct+'%';$('progressText').textContent=score+' / '+target;$('stars').textContent=(score>=target?'★★★':score>=target*.65?'★★☆':score>=target*.3?'★☆☆':'☆☆☆')}
+function burst(r,c){let el=$('board').children[r*W+c];if(!el)return;let a=el.getBoundingClientRect(),p=$('effects').getBoundingClientRect();for(let i=0;i<8;i++){let s=document.createElement('span');s.className='burst';s.textContent=i%2?'✨':'💥';s.style.left=(a.left-p.left+a.width/2)+'px';s.style.top=(a.top-p.top+a.height/2)+'px';let ang=i*Math.PI/4,dist=28+Math.random()*40;s.style.setProperty('--dx',Math.cos(ang)*dist+'px');s.style.setProperty('--dy',Math.sin(ang)*dist+'px');$('effects').append(s);setTimeout(()=>s.remove(),700)}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function resolve(){for(let round=0;round<10;round++){let matches=findMatches();if(!matches.size)break;let clear=new Set(matches),made=null;for(let key of clear){let [r,c]=key.split(',').map(Number);if(grid[r][c]?.special==='rocket'){for(let x=0;x<W;x++)clear.add(r+','+x);for(let y=0;y<H;y++)clear.add(y+','+c)}}for(let r=0;r<H;r++)for(let c=0;c<W;c++){let n=0;while(c+n<W&&grid[r][c+n]?.type===grid[r][c]?.type)n++;if(n>=5){made={r,c,special:'rainbow',type:grid[r][c].type};break}if(n===4&&!made)made={r,c,special:'rocket',type:grid[r][c].type};c+=n-1}if(made)clear.delete(made.r+','+made.c);for(let k of clear){let [r,c]=k.split(',').map(Number);burst(r,c)}score+=clear.size*60+(made?150:0);render(null,clear);await sleep(300);let old=capture();for(let k of clear){let [r,c]=k.split(',').map(Number);grid[r][c]=null}if(made)grid[made.r][made.c]={type:made.type,special:made.special};for(let c=0;c<W;c++){let w=H-1;for(let r=H-1;r>=0;r--)if(grid[r][c]){if(w!==r){grid[w][c]=grid[r][c];grid[r][c]=null}w--}for(let r=w;r>=0;r--)grid[r][c]={type:rand(),special:''}}render(old);await sleep(410)}render();if(score>=target){levelWon();return}}
+async function swap(a,b){if(busy||moves<=0||timeLeft<=0)return;if(Math.abs(a.r-b.r)+Math.abs(a.c-b.c)!==1)return;busy=true;let x=grid[a.r][a.c],y=grid[b.r][b.c];grid[a.r][a.c]=y;grid[b.r][b.c]=x;render();if(!findMatches().size&&x.special!=='rainbow'&&y.special!=='rainbow'){await sleep(130);grid[a.r][a.c]=x;grid[b.r][b.c]=y;render();busy=false;return}moves--;if(x.special==='rocket'||y.special==='rocket'){let p=x.special==='rocket'?b:a;for(let c=0;c<W;c++)grid[p.r][c]=null;for(let r=0;r<H;r++)grid[r][p.c]=null;score+=500;for(let c=0;c<W;c++){let w=H-1;for(let r=H-1;r>=0;r--)if(grid[r][c]){if(w!==r){grid[w][c]=grid[r][c];grid[r][c]=null}w--}for(let r=w;r>=0;r--)grid[r][c]={type:rand(),special:''}}}await resolve();busy=false;render();checkFail()}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function startTimer(){stopTimer();timerId=setInterval(()=>{if(busy)return;timeLeft--;render();if(timeLeft<=0){stopTimer();checkFail()}},1000)}
+function startLevel(){score=0;moves=Math.max(18,27-Math.floor((level-1)/2));target=1000+(level-1)*500;timeLeft=Math.max(45,90-(level-1)*2);grid=fresh();selected=null;busy=false;$('home').classList.add('hidden');$('game').classList.remove('hidden');$('levelLabel').textContent='LEVEL '+level;render();applyLabels();startTimer()}
+function levelWon(){stopTimer();let reward=3;showModal(t('levelDone'),`<p>${t('winText')}</p><h2>🏆 +${reward} ⭐</h2><p>${t('score')}: ${score}</p>`,[{id:'homeAfterWin',label:t('home'),action:()=>{hideModal();$('game').classList.add('hidden');$('home').classList.remove('hidden')}},{id:'nextLevel',label:t('next'),primary:true,action:()=>{level++;hideModal();startLevel()}}])}
+function checkFail(){if(score>=target)return;if(moves<=0||timeLeft<=0){stopTimer();showModal(t('gameOver'),`<p>${t('failText')}</p><p>${t('score')}: ${score}</p>`,[{id:'failHome',label:t('home'),action:()=>{hideModal();$('game').classList.add('hidden');$('home').classList.remove('hidden')}},{id:'retry',label:t('retry'),primary:true,action:()=>{hideModal();startLevel()}}])}}
+$('playBtn').onclick=()=>{level=1;startLevel()};
+$('pauseBtn').onclick=()=>{if(busy)return;stopTimer();showModal(t('paused'),`<p>${t('score')}: ${score} &nbsp; • &nbsp; ${t('time')}: ${timeLeft}</p>`,[{id:'resumeGame',label:t('resume'),primary:true,action:()=>{hideModal();startTimer()}},{id:'pauseHome',label:t('home'),action:()=>{hideModal();$('game').classList.add('hidden');$('home').classList.remove('hidden')}}])};
+$('homeBtn').onclick=()=>{stopTimer();$('game').classList.add('hidden');$('home').classList.remove('hidden')};
+$('shuffleBtn').onclick=()=>{if(busy)return;grid=fresh();selected=null;render()};
+$('restartBtn').onclick=()=>{if(busy)return;startLevel()};
+function cellFrom(e){let d=e.target.closest('.tile');return d?{r:+d.dataset.r,c:+d.dataset.c}:null}
+let pointer=null;
+$('board').addEventListener('pointerdown',e=>{let p=cellFrom(e);if(!p||busy)return;pointer={...p,x:e.clientX,y:e.clientY};selected=p;render()});
+$('board').addEventListener('pointerup',e=>{if(!pointer)return;let a=pointer;pointer=null;let dx=e.clientX-a.x,dy=e.clientY-a.y;if(Math.max(Math.abs(dx),Math.abs(dy))>10){let b={r:a.r+(Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0),c:a.c+(Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0)};if(b.r>=0&&b.r<H&&b.c>=0&&b.c<W)swap(a,b)}else{let b=cellFrom(e);if(b&&selected&&Math.abs(selected.r-b.r)+Math.abs(selected.c-b.c)===1)swap(selected,b);else{selected=b;render()}}});
+$('board').addEventListener('pointercancel',()=>pointer=null);
+applyLabels();
 })();
 </script>
 </body></html>
