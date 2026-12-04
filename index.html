@@ -1,29 +1,107 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Fruit Blast Puzzle</title>
-    <meta name="description" content="An addictive 3D-style Fruit Match-3 Puzzle Game with 100 levels, explosive bomb combos, power fruits, offline play, and Android mobile support." />
-    <meta property="og:title" content="Fruit Blast Puzzle" />
-    <meta property="og:description" content="Match 3 or more juicy 3D fruits, trigger explosive bombs, and conquer 100 handcrafted orchard levels!" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0D3B26" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Fruit Blast" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-DBbFQslB.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-8GWMIq2J.css">
-  <link rel="manifest" href="/manifest.webmanifest"></head>
-  <body class="bg-[#09291a] text-white antialiased selection:bg-amber-400 selection:text-slate-950 overscroll-none">
-    <div id="root"></div>
-  </body>
-</html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Pop Match</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#190d36;color:white;font-family:Arial;text-align:center}
+h1{color:#ffdc45;margin:20px 0 8px}
+.score{font-size:22px;margin:12px}
+#board{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:94%;max-width:430px;margin:20px auto}
+.tile{aspect-ratio:1;background:#38245e;border:2px solid #7655a5;border-radius:14px;font-size:clamp(25px,8vw,40px);display:grid;place-items:center;cursor:pointer;user-select:none}
+.tile.selected{border:3px solid #ffe34d;background:#6545a0}
+button{background:#ffcf36;color:#241044;border:0;border-radius:12px;padding:13px 25px;font-size:17px;font-weight:bold;margin:8px}
+</style>
+</head>
+<body>
+<h1>🍓 FRUIT POP MATCH 🍉</h1>
+<div class="score">⭐ Score: <span id="score">0</span></div>
+<div class="score">🏆 Level: <span id="level">1</span></div>
+<div id="board"></div>
+<button onclick="start()">🔄 Restart Game</button>
+<script>
+const fruits=["🍎","🍊","🍇","🍓","🍉","🍍","🥝","💣"];
+let cells=[],selected=-1,score=0,level=1;
+const board=document.getElementById("board");
+function randomFruit(){return fruits[Math.floor(Math.random()*7)]}
+function start(){
+ score=0;level=1;selected=-1;
+ cells=Array.from({length:36},randomFruit);
+ render();
+}
+function render(){
+ board.innerHTML="";
+ cells.forEach((f,i)=>{
+ let d=document.createElement("div");
+ d.className="tile"+(selected===i?" selected":"");
+ d.textContent=f;
+ d.onclick=()=>tap(i);
+ board.appendChild(d);
+ });
+ document.getElementById("score").textContent=score;
+ document.getElementById("level").textContent=level;
+}
+function tap(i){
+ if(selected===-1){selected=i;render();return}
+ let a=selected,b=i;
+ selected=-1;
+ if(a===b){render();return}
+ if(Math.abs(a-b)===1||Math.abs(a-b)===6){
+ [cells[a],cells[b]]=[cells[b],cells[a]];
+ let found=findMatches();
+ if(found.length){
+ clearMatches(found);
+ }else{
+ setTimeout(()=>{
+ [cells[a],cells[b]]=[cells[b],cells[a]];
+ render();
+ },250);
+ }
+ }
+ render();
+}
+function findMatches(){
+ let set=new Set();
+ for(let r=0;r<6;r++){
+ for(let c=0;c<6;c++){
+ let i=r*6+c;
+ if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){
+ let j=i;
+ while(j<r*6+6&&cells[j]===cells[i]){set.add(j);j++}
+ }
+ if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){
+ let j=i;
+ while(j<36&&cells[j]===cells[i]){set.add(j);j+=6}
+ }
+ }
+ }
+ return [...set];
+}
+function clearMatches(found){
+ let bomb=found.some(i=>cells[i]==="💣");
+ if(bomb){
+ found.forEach(i=>{
+ let r=Math.floor(i/6),c=i%6;
+ for(let y=Math.max(0,r-1);y<=Math.min(5,r+1);y++)
+ for(let x=Math.max(0,c-1);x<=Math.min(5,c+1);x++)
+ cells[y*6+x]="";
+ });
+ }else found.forEach(i=>cells[i]="");
+ score+=found.length*10;
+ level=Math.floor(score/300)+1;
+ for(let c=0;c<6;c++){
+ let remaining=[];
+ for(let r=5;r>=0;r--)if(cells[r*6+c])remaining.push(cells[r*6+c]);
+ for(let r=5;r>=0;r--)cells[r*6+c]=remaining[5-r]||randomFruit();
+ }
+ let again=findMatches();
+ if(again.length)clearMatches(again);
+ render();
+}
+start();
+</script>
+</body>
+</html>
