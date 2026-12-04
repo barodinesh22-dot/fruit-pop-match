@@ -3,105 +3,296 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fruit Pop Match</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Fruit Blast Puzzle HD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#190d36;color:white;font-family:Arial;text-align:center}
-h1{color:#ffdc45;margin:20px 0 8px}
-.score{font-size:22px;margin:12px}
-#board{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:94%;max-width:430px;margin:20px auto}
-.tile{aspect-ratio:1;background:#38245e;border:2px solid #7655a5;border-radius:14px;font-size:clamp(25px,8vw,40px);display:grid;place-items:center;cursor:pointer;user-select:none}
-.tile.selected{border:3px solid #ffe34d;background:#6545a0}
-button{background:#ffcf36;color:#241044;border:0;border-radius:12px;padding:13px 25px;font-size:17px;font-weight:bold;margin:8px}
+body{
+ margin:0;min-height:100vh;color:white;text-align:center;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#5636a7,#171039 75%);
+ overflow-x:hidden;touch-action:pan-y
+}
+header{padding:15px 8px 5px}
+h1{font-size:29px;color:#ffe45b;text-shadow:0 3px 10px #ff7200;margin:5px}
+.sub{color:#ddd;font-size:13px}
+.stats{display:flex;justify-content:center;gap:9px;margin:15px 5px}
+.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:13px;padding:10px 13px;min-width:85px;font-weight:bold}
+.stat span{display:block;color:#ffe45b;font-size:21px;margin-top:5px}
+#message{height:27px;color:#ffe45b;font-weight:bold;font-size:17px}
+#board{
+ width:min(94vw,450px);margin:10px auto 17px;
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;padding:8px;border-radius:18px;
+ background:linear-gradient(145deg,#ffffff32,#ffffff10);
+ border:2px solid #ffffff35;
+ box-shadow:0 10px 30px #0007;
+}
+.cell{
+ position:relative;aspect-ratio:1;
+ border-radius:12px;
+ background:linear-gradient(145deg,#ffffff2a,#ffffff0b);
+ display:flex;align-items:center;justify-content:center;
+ font-size:clamp(25px,8vw,43px);
+ cursor:pointer;overflow:hidden;
+ box-shadow:inset 0 2px 5px #ffffff22,0 2px 4px #0003;
+ transition:transform .15s,background .15s;
+}
+.cell.selected{background:#ffe45b55;outline:3px solid #ffe45b;transform:scale(.91)}
+.cell.special{background:linear-gradient(145deg,#ffce4d88,#ff6b9988)}
+.cell.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35);filter:brightness(2)}}
+.buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{
+ border:0;border-radius:25px;padding:13px 20px;
+ background:linear-gradient(120deg,#ff9b20,#ffe15a);
+ color:#382052;font-size:15px;font-weight:bold;
+ box-shadow:0 4px 12px #0005
+}
+button:active{transform:scale(.94)}
+.info{
+ width:min(94vw,450px);margin:16px auto;
+ background:#ffffff14;border-radius:15px;padding:13px;
+ font-size:13px;line-height:1.8;color:#eee
+}
+#overlay{
+ display:none;position:fixed;inset:0;background:#09051bdc;
+ align-items:center;justify-content:center;z-index:5
+}
+#panel{background:#35206b;border:2px solid #ffe45b;border-radius:22px;padding:28px;width:85%;max-width:330px}
+#panel h2{color:#ffe45b}
 </style>
 </head>
 <body>
-<h1>🍓 FRUIT POP MATCH 🍉</h1>
-<div class="score">⭐ Score: <span id="score">0</span></div>
-<div class="score">🏆 Level: <span id="level">1</span></div>
+<header>
+<h1>🍓 FRUIT BLAST 🍉</h1>
+<div class="sub">THE ULTIMATE FRUIT MATCH PUZZLE</div>
+</header>
+
+<div class="stats">
+ <div class="stat">⭐ SCORE<span id="score">0</span></div>
+ <div class="stat">🏆 LEVEL<span id="level">1</span></div>
+ <div class="stat">🎯 MOVES<span id="moves">30</span></div>
+</div>
+
+<div id="message">Match 3 or more fruits!</div>
 <div id="board"></div>
-<button onclick="start()">🔄 Restart Game</button>
+
+<div class="buttons">
+<button onclick="restart()">🔄 RESTART</button>
+<button onclick="toggleSound()" id="soundBtn">🔊 SOUND ON</button>
+<button onclick="showHelp()">❔ HELP</button>
+</div>
+
+<div class="info">
+🍎 Match 3 fruits = BLAST 💥<br>
+🚀 Match 4 fruits = ROCKET POWER<br>
+🌈 Match 5 or more = RAINBOW BLAST<br>
+Swap nearby fruits to make matches!
+</div>
+
+<div id="overlay">
+ <div id="panel">
+  <h2 id="endTitle">GAME OVER</h2>
+  <p id="endText"></p>
+  <button onclick="restart()">PLAY AGAIN</button>
+ </div>
+</div>
+
 <script>
-const fruits=["🍎","🍊","🍇","🍓","🍉","🍍","🥝","💣"];
-let cells=[],selected=-1,score=0,level=1;
-const board=document.getElementById("board");
-function randomFruit(){return fruits[Math.floor(Math.random()*7)]}
-function start(){
- score=0;level=1;selected=-1;
- cells=Array.from({length:36},randomFruit);
- render();
+const N=7;
+const fruits=["🍎","🍊","🍇","🍉","🍓","🍍","🥝"];
+let board=[],selected=-1,score=0,level=1,moves=30;
+let busy=false,sound=true,audio=null;
+let best=Number(localStorage.getItem("fruitBest")||0);
+
+function rand(){return {fruit:fruits[Math.floor(Math.random()*fruits.length)],special:""}}
+
+function init(){
+ board=Array.from({length:N*N},rand);
+ for(let i=0;i<board.length;i++){
+  while(hasStartMatch(i))board[i]=rand();
+ }
 }
+
+function hasStartMatch(i){
+ let r=Math.floor(i/N),c=i%N,f=board[i].fruit;
+ return (c>=2&&board[i-1].fruit===f&&board[i-2].fruit===f)||
+ (r>=2&&board[i-N].fruit===f&&board[i-2*N].fruit===f);
+}
+
 function render(){
- board.innerHTML="";
- cells.forEach((f,i)=>{
- let d=document.createElement("div");
- d.className="tile"+(selected===i?" selected":"");
- d.textContent=f;
- d.onclick=()=>tap(i);
- board.appendChild(d);
+ const el=document.getElementById("board");
+ el.innerHTML="";
+ board.forEach((item,i)=>{
+  let d=document.createElement("div");
+  d.className="cell"+(selected===i?" selected":"")+(item.special?" special":"");
+  d.textContent=item.special==="rocket"?"🚀":item.special==="rainbow"?"🌈":item.fruit;
+  d.onclick=()=>tap(i);
+  el.appendChild(d);
  });
  document.getElementById("score").textContent=score;
  document.getElementById("level").textContent=level;
+ document.getElementById("moves").textContent=moves;
 }
+
+function message(t){document.getElementById("message").textContent=t}
+
+function tone(freq=500){
+ if(!sound)return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.connect(g);g.connect(audio.destination);
+  o.frequency.value=freq;g.gain.value=.045;
+  o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);
+  o.stop(audio.currentTime+.16);
+ }catch(e){}
+}
+
+function toggleSound(){
+ sound=!sound;
+ document.getElementById("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
+}
+
+function adjacent(a,b){
+ return Math.abs(a-b)===N||
+ (Math.floor(a/N)===Math.floor(b/N)&&Math.abs(a-b)===1);
+}
+
 function tap(i){
+ if(busy||moves<=0)return;
  if(selected===-1){selected=i;render();return}
- let a=selected,b=i;
- selected=-1;
+ let a=selected,b=i;selected=-1;
  if(a===b){render();return}
- if(Math.abs(a-b)===1||Math.abs(a-b)===6){
- [cells[a],cells[b]]=[cells[b],cells[a]];
- let found=findMatches();
- if(found.length){
- clearMatches(found);
- }else{
+ if(!adjacent(a,b)){selected=b;render();return}
+ busy=true;
+ [board[a],board[b]]=[board[b],board[a]];
+ render();
  setTimeout(()=>{
- [cells[a],cells[b]]=[cells[b],cells[a]];
- render();
- },250);
- }
- }
- render();
+  let m=findMatches();
+  if(m.length){moves--;process(m)}
+  else{
+   [board[a],board[b]]=[board[b],board[a]];
+   tone(220);finish();
+  }
+ },160);
 }
+
 function findMatches(){
- let set=new Set();
- for(let r=0;r<6;r++){
- for(let c=0;c<6;c++){
- let i=r*6+c;
- if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){
- let j=i;
- while(j<r*6+6&&cells[j]===cells[i]){set.add(j);j++}
+ let groups=[];
+ for(let r=0;r<N;r++){
+  let c=0;
+  while(c<N){
+   let start=c,f=board[r*N+c].fruit;
+   while(c<N&&board[r*N+c].fruit===f)c++;
+   if(c-start>=3)groups.push({cells:Array.from({length:c-start},(_,k)=>r*N+start+k),length:c-start});
+  }
  }
- if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){
- let j=i;
- while(j<36&&cells[j]===cells[i]){set.add(j);j+=6}
+ for(let c=0;c<N;c++){
+  let r=0;
+  while(r<N){
+   let start=r,f=board[r*N+c].fruit;
+   while(r<N&&board[r*N+c].fruit===f)r++;
+   if(r-start>=3)groups.push({cells:Array.from({length:r-start},(_,k)=>(start+k)*N+c),length:r-start});
+  }
  }
- }
- }
- return [...set];
+ return groups;
 }
-function clearMatches(found){
- let bomb=found.some(i=>cells[i]==="💣");
- if(bomb){
- found.forEach(i=>{
- let r=Math.floor(i/6),c=i%6;
- for(let y=Math.max(0,r-1);y<=Math.min(5,r+1);y++)
- for(let x=Math.max(0,c-1);x<=Math.min(5,c+1);x++)
- cells[y*6+x]="";
+
+function process(groups){
+ if(!groups.length){finish();return}
+ let remove=new Set(),specials=[];
+ groups.forEach(g=>{
+  g.cells.forEach(i=>remove.add(i));
+  if(g.length>=5)specials.push({i:g.cells[Math.floor(g.cells.length/2)],type:"rainbow"});
+  else if(g.length===4)specials.push({i:g.cells[Math.floor(g.cells.length/2)],type:"rocket"});
  });
- }else found.forEach(i=>cells[i]="");
- score+=found.length*10;
- level=Math.floor(score/300)+1;
- for(let c=0;c<6;c++){
- let remaining=[];
- for(let r=5;r>=0;r--)if(cells[r*6+c])remaining.push(cells[r*6+c]);
- for(let r=5;r>=0;r--)cells[r*6+c]=remaining[5-r]||randomFruit();
- }
- let again=findMatches();
- if(again.length)clearMatches(again);
+ let extra=new Set();
+ remove.forEach(i=>{
+  if(board[i].special==="rocket"){
+   let r=Math.floor(i/N),c=i%N;
+   for(let x=0;x<N;x++){extra.add(r*N+x);extra.add(x*N+c)}
+  }
+  if(board[i].special==="rainbow"){
+   let f=board[i].fruit;
+   board.forEach((v,k)=>{if(v.fruit===f)extra.add(k)});
+  }
+ });
+ extra.forEach(i=>remove.add(i));
+ specials.forEach(s=>remove.delete(s.i));
+ let count=remove.size;
+ score+=count*10;
+ tone(650);
+ message(specials.some(s=>s.type==="rainbow")?"🌈 RAINBOW BLAST!":
+ specials.some(s=>s.type==="rocket")?"🚀 SUPER ROCKET!":"💥 FRUIT BLAST!");
+ remove.forEach(i=>{
+  board[i]=null;
+  let el=document.querySelectorAll(".cell")[i];
+  if(el)el.classList.add("pop");
+ });
  render();
+ setTimeout(()=>{
+  specials.forEach(s=>board[s.i].special=s.type);
+  drop();
+ },280);
 }
-start();
+
+function drop(){
+ for(let c=0;c<N;c++){
+  let keep=[];
+  for(let r=N-1;r>=0;r--){
+   let v=board[r*N+c];
+   if(v)keep.push(v);
+  }
+  for(let r=N-1;r>=0;r--){
+   board[r*N+c]=keep[N-1-r]||rand();
+  }
+ }
+ render();
+ setTimeout(()=>{
+  let m=findMatches();
+  if(m.length)process(m);
+  else finish();
+ },180);
+}
+
+function finish(){
+ if(score>=level*500){
+  level++;
+  moves+=5;
+  message("🎉 LEVEL UP! +5 MOVES");
+  tone(850);
+ }
+ if(score>best){
+  best=score;
+  localStorage.setItem("fruitBest",best);
+ }
+ if(moves<=0){
+  busy=false;
+  document.getElementById("endTitle").textContent="🏆 GAME OVER";
+  document.getElementById("endText").textContent="Your score: "+score+" | Best: "+best;
+  document.getElementById("overlay").style.display="flex";
+ }else{
+  busy=false;
+  render();
+ }
+}
+
+function restart(){
+ score=0;level=1;moves=30;selected=-1;busy=false;
+ document.getElementById("overlay").style.display="none";
+ message("Match 3 or more fruits!");
+ init();render();
+}
+
+function showHelp(){
+ document.getElementById("endTitle").textContent="HOW TO PLAY";
+ document.getElementById("endText").innerHTML=
+ "Swap two nearby fruits.<br>Match 3 for a blast.<br>Match 4 for a rocket.<br>Match 5 for a rainbow blast.";
+ document.getElementById("overlay").style.display="flex";
+}
+restart();
 </script>
 </body>
 </html>
